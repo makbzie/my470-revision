@@ -1,0 +1,890 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eight-day revision workbook | MY470</title><style>*{box-sizing:border-box} :root{color-scheme:light;--ink:#17283b;--muted:#516273;--line:#dce4ec;--accent:#185c73;--wash:#f3f7fa}body{margin:0;background:#fff;color:var(--ink);font:16px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:900px;padding:35px 30px 80px;margin:auto}header{border-top:8px solid var(--accent);background:var(--wash);padding:30px max(30px,calc((100vw - 840px)/2));}header p{margin:8px 0;color:var(--muted)}header h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.04em;margin:8px 0}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;color:var(--accent);text-transform:uppercase}nav{margin:22px 0;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--wash)}nav a{display:block;padding:4px 0;font-size:15px}nav a.external{display:inline-block;margin-right:16px}a{color:#185c73;text-decoration-thickness:1px;text-underline-offset:3px}h1{font-size:28px;line-height:1.25;letter-spacing:-.025em;margin-top:48px;padding-top:26px;border-top:2px solid var(--line);scroll-margin-top:24px}h2{font-size:21px;line-height:1.35;margin:30px 0 12px;color:#185c73}h3{font-size:17px;line-height:1.35;margin:23px 0 7px}p{margin:9px 0 14px}ul,ol{padding-left:25px}li{margin:6px 0}pre{background:#f3f6f9;border:1px solid #dbe4ec;border-left:4px solid #4d8295;border-radius:5px;padding:14px 16px;overflow-x:auto;line-height:1.55;white-space:pre;tab-size:4;margin:15px 0 21px}code{font:0.88em/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#184a64;background:#f1f5f8;padding:1px 3px;border-radius:3px}pre code{font-size:13px;background:none;color:#17283b;padding:0;white-space:pre}table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0 25px}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:#eaf1f5;color:#163b50;font-weight:700}tr:nth-child(even) td{background:#fafcfd}blockquote{border-left:3px solid var(--accent);padding-left:15px;color:var(--muted)}.note{padding:14px 18px;background:var(--wash);border-left:4px solid #4d8295;border-radius:4px;margin:15px 0}footer{max-width:840px;margin:auto;padding:18px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}@media(max-width:600px){main{padding:20px 16px 45px}header{padding:22px 16px}table{display:block;overflow:auto}h1{font-size:24px}h2{font-size:19px}}@media print{body{font-size:10.5pt;line-height:1.45}main{max-width:none;padding:0}header{padding:12px 0;background:white}nav{display:none}h1{break-before:page;margin-top:0;padding-top:0;border-top:0}h2,h3{break-after:avoid}pre,table{break-inside:avoid}pre code{font-size:9pt}pre{white-space:pre-wrap}a{color:inherit}footer{display:none}@page{size:A4;margin:16mm}}</style></head><body><header><div class="eyebrow">MY470 / Computer Programming / Autumn 2026</div><h1>Eight-day revision workbook</h1><p>Daily lessons • worked examples • closed-book assessments</p></header><main><div class="note">Start with Day 1. The answer guide and mocks are separate to prevent spoilers.</div><nav aria-label="Contents"><strong>Contents</strong><a href="#section-1">Day 1 · Monday 30 November — Foundations</a><a href="#section-2">Day 2 · Tuesday 1 December — Control flow and functions</a><a href="#section-3">Day 3 · Wednesday 2 December — Object-oriented programming</a><a href="#section-4">Day 4 · Thursday 3 December — Testing and debugging</a><a href="#section-5">Day 5 · Friday 4 December — Algorithms and order of growth</a><a href="#section-6">Day 6 · Saturday 5 December — Integrated examination practice</a><a href="#section-7">Day 7 · Sunday 6 December — Remediation and second mock</a><a href="#section-8">Day 8 · Monday 7 December — Final consolidation</a></nav><h1 id="section-1">Day 1 · Monday 30 November — Foundations</h1>
+<p><strong>150 minutes · Weeks 1–2 · Lecture headings: Fundamentals; Objects and Data Types; Scalar / Non-Scalar Data Types; Mutability; Aliasing vs. Cloning.</strong></p>
+<h2>Session plan</h2>
+<p>45 min learn and reconstruct syntax; 45 min independent application; 30 min manual tracing; 20 min closed-book test; 10 min corrections. Start with the explanations, then close the notes. No interpreter until your answers are written.</p>
+<h2>Knowledge 1 — What is computation?</h2>
+<p>Declarative knowledge states a fact (a mean equals total divided by count). Imperative knowledge tells us how to obtain it (initialise total, loop over observations, add each, divide). An algorithm is a finite sequence of well-defined steps for solving a problem; a program expresses instructions in a programming language. Computational thinking means formulating problems and solutions so that a computer can carry them out, including abstraction and decomposition. Primitive constructs are the basic elements of a language; syntax determines whether expressions are well formed; static semantics concerns whether a syntactically valid expression is meaningful; semantics concerns what it means or does. <code>3 +</code> is invalid syntax; <code>3 + '4'</code> is well formed but raises TypeError in Python. <code>3 + 4</code> evaluates to 7. A logic bug can run successfully but produce the wrong answer.</p>
+<h2>Knowledge 2 — Names, objects and types</h2>
+<p>A variable is a name bound to an object, not a box that must retain a particular type. Assignment evaluates the right side before binding the left name. <code>x = 3; y = x; x = 5</code> leaves <code>y</code> bound to 3. <code>type(x)</code> reports the type. Python uses dynamic typing. An expression evaluates to a value; a statement performs an action. <code>None</code> represents absence of a value, not zero or the empty string.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Mutable?</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int, float</td>
+<td><code>4</code>, <code>4.0</code></td>
+<td>No</td>
+<td>Scalar</td>
+</tr>
+<tr>
+<td>bool</td>
+<td><code>True</code>, <code>False</code></td>
+<td>No</td>
+<td>Scalar</td>
+</tr>
+<tr>
+<td>NoneType</td>
+<td><code>None</code></td>
+<td>No</td>
+<td>Scalar</td>
+</tr>
+<tr>
+<td>str</td>
+<td><code>'LSE'</code></td>
+<td>No</td>
+<td>Index/slice</td>
+</tr>
+<tr>
+<td>tuple</td>
+<td><code>(1, 2)</code></td>
+<td>No (slots fixed)</td>
+<td>Index/slice</td>
+</tr>
+<tr>
+<td>list</td>
+<td><code>[1, 2]</code></td>
+<td>Yes</td>
+<td>Index/slice</td>
+</tr>
+<tr>
+<td>dict</td>
+<td><code>{'UK': 5}</code></td>
+<td>Yes</td>
+<td>Key</td>
+</tr>
+<tr>
+<td>set</td>
+<td><code>{1, 2}</code></td>
+<td>Yes</td>
+<td>Membership; no indexing</td>
+</tr>
+</tbody>
+</table>
+<p>Strings, tuples and lists are sequences. Dictionaries retain insertion order in modern Python but are mappings, not positional sequences. Sets contain unique hashable elements; an empty set is <code>set()</code>, not <code>{}</code>. Tuples can contain mutable objects even though tuple slots cannot be reassigned.</p>
+<h2>Knowledge 3 — Operators and conversions</h2>
+<p><code>+ - * / // % **</code> add, subtract, multiply, divide, floor-divide, remainder and exponentiate. <code>/</code> gives a float for numeric operands; <code>7//2</code> is 3, <code>-7//2</code> is -4. <code>%</code> supports divisibility (<code>n % 2 == 0</code>). <code>**</code> before multiplication/division before addition/subtraction; use parentheses to make intent clear. Comparisons <code>== != &lt; &lt;= &gt; &gt;=</code> produce booleans. <code>and</code>, <code>or</code>, <code>not</code> combine conditions; <code>and</code>/<code>or</code> short-circuit. <code>=</code> binds; <code>==</code> compares. <code>+=</code> updates, with mutable lists potentially changed in place. <code>int('42')</code> is 42; <code>int('4.2')</code> raises ValueError; <code>float('4.2')</code> works; <code>str(42)</code> is <code>'42'</code>. Empty collections and numeric zero are false in conditions, but <code>bool('False')</code> is True because it is a nonempty string.</p>
+<h2>Knowledge 4 — Indexing, slicing and methods</h2>
+<p>For <code>L = [10,20,30,40,50]</code>, <code>L[0]</code> is 10, <code>L[-1]</code> is 50, <code>L[1:4]</code> is <code>[20,30,40]</code>, <code>L[::2]</code> is <code>[10,30,50]</code>, <code>L[::-1]</code> reverses the order in a new list. Slice stop is exclusive; indices outside the range cause IndexError but slices clip to valid bounds. <code>len(L)</code> is 5. <code>20 in L</code> is True. <code>list('ab')</code> is <code>['a','b']</code>; <code>set([1,1,2])</code> removes duplicates; <code>dict([('a',1)])</code> builds a mapping.</p>
+<table>
+<thead>
+<tr>
+<th>String operation</th>
+<th>Example and result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strip()</code></td>
+<td><code>' UK '.strip()</code> → <code>'UK'</code></td>
+</tr>
+<tr>
+<td><code>lower()</code>, <code>upper()</code></td>
+<td><code>'Uk'.lower()</code> → <code>'uk'</code></td>
+</tr>
+<tr>
+<td><code>replace(old,new)</code></td>
+<td><code>'a-b'.replace('-', ' ')</code> → <code>'a b'</code></td>
+</tr>
+<tr>
+<td><code>split()</code></td>
+<td><code>'a  b'.split()</code> → <code>['a','b']</code></td>
+</tr>
+<tr>
+<td><code>split(',')</code></td>
+<td><code>'a,,b'.split(',')</code> → <code>['a','','b']</code></td>
+</tr>
+<tr>
+<td><code>join()</code></td>
+<td><code>'-'.join(['a','b'])</code> → <code>'a-b'</code></td>
+</tr>
+<tr>
+<td>formatting</td>
+<td><code>f'{4.256:.2f}'</code> → <code>'4.26'</code></td>
+</tr>
+</tbody>
+</table>
+<p>String methods return new strings; they do not mutate the original. <code>s[0] = 'A'</code> fails. Methods are functions accessed through an object (<code>object.method()</code>).</p>
+<h2>Knowledge 5 — Lists, dictionaries, sets and aliasing</h2>
+<p><code>append(x)</code> adds one element, <code>extend(xs)</code> adds each element of xs. <code>remove(x)</code> removes the first matching value (ValueError if missing); <code>pop(i)</code> removes and returns the item at index i, default last. <code>L.sort()</code> mutates and returns None; <code>sorted(L)</code> returns a new sorted list. <code>L.count(x)</code> counts occurrences; <code>L.index(x)</code> finds the first index. Sets support <code>add</code>, <code>remove</code>, <code>discard</code>, union <code>|</code>, intersection <code>&amp;</code>, difference <code>-</code> (discard does not fail if absent). Dictionaries: <code>d[k]</code> retrieves value, <code>d[k] = v</code> adds/updates, <code>k in d</code> checks keys, <code>d.keys()</code>, <code>d.values()</code>, <code>d.items()</code> expose keys, values, pairs. Missing keys raise KeyError. <code>d.get(k, default)</code> supplies a fallback without inserting it.</p>
+<p><strong>Your PS1 focus:</strong> distinguish a dictionary, a key, a value and a nested value. For <code>data = {'UK':[4,5], 'FR':[2]}</code>, <code>data['UK']</code> is <code>[4,5]</code>, <code>data['UK'][1]</code> is 5. <code>data.values()</code> is a view of both lists; <code>list(data.values())</code> gives <code>[[4,5],[2]]</code>. <code>data[0]</code> is not the first key.</p>
+<h3>Worked trace</h3>
+<pre><code class="language-python">L = [3, 1, 2]
+a = L
+b = L[:]
+a.append(4)
+L[0] = 9
+b.sort()
+print(L, a, b)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>After</th>
+<th>L and a (same object)</th>
+<th>b (separate list)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clone</td>
+<td>[3,1,2]</td>
+<td>[3,1,2]</td>
+</tr>
+<tr>
+<td>append</td>
+<td>[3,1,2,4]</td>
+<td>[3,1,2]</td>
+</tr>
+<tr>
+<td>assignment</td>
+<td>[9,1,2,4]</td>
+<td>[3,1,2]</td>
+</tr>
+<tr>
+<td>sort</td>
+<td>[9,1,2,4]</td>
+<td>[1,2,3]</td>
+</tr>
+</tbody>
+</table>
+<p>A slice makes a shallow copy: with nested lists, the inner objects may still be shared. Draw one box for each object and arrows for names; do not create a new box merely because another name is assigned.</p>
+<h2>Independent application (45 min)</h2>
+<ol>
+<li>Given <code>cities = {'London':[9, 4], 'Bristol':[1, 2]}</code>, write expressions for London's second value, all city names as a list, all values as a list, and whether <code>'Paris'</code> is a key. Then update Bristol's first value to 3.</li>
+<li>Clean <code>s = '  London,BRISTOL, York  '</code> into <code>['london','bristol','york']</code> without a loop (a comprehension is optional if you know it). Explain why calling <code>s.strip()</code> alone does not change s.</li>
+<li>Starting with <code>a=[1,2]</code>, write separate examples of append and extend with <code>[3,4]</code>, predict their difference. Compare sort and sorted with <code>[4,1,3]</code>.</li>
+<li>Write an expression for the common members of <code>{1,2,3}</code> and <code>{2,3,4}</code>; then those only in the first set. Explain why sets are useful for deduplication.</li>
+<li>Explain syntax, static semantics and semantics using your own three examples. Distinguish declarative from imperative knowledge. Briefly recall Git terms: repository, clone, commit, push, pull and branch (Week 1 context; lower priority than Python).</li>
+</ol>
+<h2>Trace drill (30 min; ten prompts)</h2>
+<p>Predict exact output or exception; give a one-line reason. Treat each snippet independently.</p>
+<pre><code class="language-python"># T1
+print(9 // 2, 9 % 2, 2 ** 3)
+# T2
+print('abcdef'[1:5:2], 'abcdef'[-2:])
+# T3
+x = [1,2]; y = x; y.append(3); print(x)
+# T4
+x = [1,2]; y = x[:]; y[0] = 9; print(x,y)
+# T5
+x = [[1],[2]]; y = x[:]; y[0].append(3); print(x)
+# T6
+print('a,,b'.split(','))
+# T7
+d = {'a':[1,2]}; print('a' in d, 1 in d, d['a'][0])
+# T8
+x = [2,1]; y = x.sort(); print(x,y)
+# T9
+print(int('3.5'))
+# T10
+print(bool('False'), 3 &lt; 4 and not 4 == 4)
+</code></pre>
+<h2>Closed-book test · 20 minutes · 20 marks</h2>
+<p><strong>1 (4)</strong> Explain declarative vs imperative knowledge (2); distinguish syntax from semantics with an example (2).
+<strong>2 (4)</strong> Predict <code>print([8,6,4,2][-3:-1], ' London '.strip().lower(), 7//3)</code> (3); explain exclusive slice stop (1).
+<strong>3 (4)</strong> <code>a=[2,1]; b=a; c=a[:]; b.extend([4,3]); c.sort(); print(a,c)</code> — exact outputs (2), explain shared vs copied objects (2).
+<strong>4 (4)</strong> For <code>r={'north':[2,4], 'south':[1]}</code>, write expressions for north's last value, the list of keys, the list of values, and the membership check for key <code>'west'</code> (1 each).
+<strong>5 (4)</strong> Explain what is wrong with <code>d={'yes':0}; d['no'] += 1</code> (2); provide two lines that initialise <code>'no'</code> and increment it (2).</p>
+<p><strong>Course lab connection:</strong> Week 2 lab Exercises 1–12 (strings and lists); PS1 evaluation (dictionary subsetting).</p>
+<p><strong>Exit gate:</strong> 16/20 and at least 8/10 trace prompts. If below, repeat the exact weak pattern on a new input tomorrow. Karst: draw the type table, three aliasing arrows, and the rule “key first, then nested index”.</p>
+<h1 id="section-2">Day 2 · Tuesday 1 December — Control flow and functions</h1>
+<p><strong>210 minutes · Weeks 3–4 · Conditional Statements; Loops; Numerical Programs; Functions; Scope; Recursion.</strong></p>
+<h2>Session plan</h2>
+<p>15 min Day 1 retrieval (write slicing, aliasing, key lookup); 45 min control flow; 60 min functions and recursion; 50 min handwriting; 25 min test; 15 min correction. Keep a trace table for every loop.</p>
+<h2>Knowledge 1 — Branching and iteration</h2>
+<p><code>if</code> tests a condition; <code>elif</code> is considered only if previous branches fail; <code>else</code> runs only if no previous condition succeeds. Separate <code>if</code> statements are independently tested. Indentation defines blocks. A <code>while</code> loop repeats while a condition is true; a decrementing function provides a measure that decreases to termination. <code>for</code> iterates over items, <code>range(start, stop, step)</code> produces a sequence of integers excluding stop. <code>range(len(L))</code> gives valid indices; use direct iteration unless indices are needed. <code>break</code> exits the nearest loop; <code>continue</code> skips to its next iteration. <code>while True</code> repeats until a break, return or exception terminates it.</p>
+<pre><code class="language-python">count = 0
+for i in range(1, 7):
+    if i % 2 == 0:
+        count += i
+print(count)
+</code></pre>
+<p>Trace i=1,2,3,4,5,6; count=0,2,2,6,6,12. Initialisation happens once; update only in the branch; print after the loop. Moving initialisation or return inside the loop can change the result drastically.</p>
+<pre><code class="language-python">n = 8
+while n &gt; 1:
+    n = n // 2
+    print(n)
+</code></pre>
+<p>Output 4,2,1 on separate lines. The number of iterations is logarithmic in n; contrast subtracting one. For nested loops count the inner iterations for each outer iteration; don't assume every nested loop is quadratic.</p>
+<h2>Knowledge 2 — Comprehensions and reusable patterns</h2>
+<p><code>[x*x for x in L if x &gt; 0]</code> means create a list, iterate over L, filter, append the expression. <code>{x:len(x) for x in names}</code> builds a dictionary; <code>{x.lower() for x in names}</code> a set. Use normal loops when several updates or branches are needed. Week 3 lab warns against changing a list while iterating over it: removing an item shifts later indices and can skip elements. Build a new list instead, and do not rely on iteration order for sets. Iterate dictionaries using <code>for key in d</code>, <code>for value in d.values()</code> or <code>for key,value in d.items()</code>. Common patterns: count (<code>count += 1</code>), sum (<code>total += x</code>), filter (<code>result.append(x)</code>), group (<code>if key not in d: d[key]=[]</code> then append), search (return on success, failure return after loop). For average use sum and count; handle count zero first. If CSV rows contain strings, convert numeric fields explicitly, skip missing values before conversion. <code>with open(path) as f:</code> closes file; <code>csv.reader(f)</code> iterates rows, <code>next(reader)</code> skips a header if present. These are prior coursework patterns, not a requirement to import libraries in the exam.</p>
+<h2>Knowledge 3 — Functions and abstraction</h2>
+<p>Decomposition separates a complex problem into smaller components; abstraction lets callers use a function via its specification rather than its implementation. Benefits: independently test/debug components, reuse code, improve readability, change implementation without changing callers. A function definition binds a name to a function object; body runs at call time. Parameters are names in definition; arguments are values passed at call. Positional arguments bind by order, keyword arguments by name, defaults fill omitted values. <code>*args</code> collects extra positional arguments into a tuple. Functions always return a value; missing return or bare return gives None. Returning multiple comma-separated values produces a tuple. <code>print</code> displays and returns None; <code>return</code> ends the call and passes a value to caller.</p>
+<pre><code class="language-python">def label(name, unit='km', amount=1):
+    """Return a label for a str name/unit and numeric amount."""
+    return str(amount) + ' ' + unit + ' ' + name
+print(label('route', amount=5))  # 5 km route
+</code></pre>
+<p>Parameters are local names. Local assignment does not rebind a global name; a function can read a global if no local binding shadows it. Mutating a passed list affects the same object outside. Default mutable arguments persist across calls; prefer a None sentinel if a fresh list is required (extra practical pitfall).</p>
+<pre><code class="language-python">x = 10
+def change(x, L):
+    x += 1
+    L.append(x)
+    return x
+nums = []
+y = change(x, nums)
+print(x, y, nums)  # 10 11 [11]
+</code></pre>
+<p>Modules are files/namespaces of definitions; packages organise modules, libraries supply reusable code. <code>import math; math.sqrt(9)</code> and <code>from math import sqrt; sqrt(9)</code> differ in how names are bound. Avoid wildcard imports. A docstring describes valid inputs (type, range), return and important side effects. Example:</p>
+<pre><code class="language-python">def mean_positive(values):
+    """Assume values is a list of numbers. Return mean of strictly
+    positive values, or None if there are none. Do not modify values."""
+    total = 0
+    count = 0
+    for v in values:
+        if v &gt; 0:
+            total += v
+            count += 1
+    if count == 0:
+        return None
+    return total / count
+</code></pre>
+<p>Trace <code>[0,4,-1,6]</code>: total/count (0,0),(4,1),(4,1),(10,2); return 5.0. Notice return after loop, and count not len(values).</p>
+<h2>Knowledge 4 — Numerical methods and recursion</h2>
+<p>Week 3 treats square-root approximation as guess-and-check. Exhaustive enumeration tries successive guesses (small step, many guesses; approximation may miss tolerance). Bisection keeps an interval known to contain the root, tests midpoint and discards half; for x &gt;= 1 use [0,x], for 0 &lt;= x &lt; 1 use [0,1]. Stop when <code>abs(guess**2-x) &lt;= eps</code> (positive tolerance); avoid exact equality for floats. For x=9 start [0,9], midpoint 4.5 too high, next [0,4.5], midpoint 2.25 too low, then [2.25,4.5]. Newton-Raphson updates a nonzero guess <code>g = g - (g*g-x)/(2*g)</code>; for x=9,g=4 → 3.125. Understand derivative-based improvement, not advanced proofs. For x=0 handle directly; numerical precision can limit accuracy.</p>
+<p>Recursion: a function calls itself on a smaller problem; base case terminates, recursive case progresses toward it. Each call has its own local scope and suspended frame. Trace down, then return back up.</p>
+<pre><code class="language-python">def fact(n):
+    """Return factorial of non-negative int n."""
+    if n == 0:
+        return 1
+    return n * fact(n-1)
+</code></pre>
+<p><code>fact(3)</code> waits for <code>fact(2)</code> then <code>fact(1)</code> then <code>fact(0)=1</code>; returns 1,2,6. The call count grows linearly; ignoring large integer costs. Recursion can be rewritten as iteration and is subject to depth limits. Naive Fibonacci (<code>fib(n-1)+fib(n-2)</code> with n=0/1 base cases) repeats work and grows exponentially; iterative Fibonacci keeps two previous values and updates them in a loop.</p>
+<h2>Independent practice (50 min)</h2>
+<ol>
+<li>Trace <code>for i in range(2,9,2):</code> with accumulator of i, but skip i=4 using continue, break at i=8. Write final sum and visited values.</li>
+<li>Convert <code>[x+1 for x in [1,-2,3] if x&gt;0]</code> to an ordinary loop. Write a dictionary comprehension mapping words in <code>['aa','b']</code> to lengths.</li>
+<li>Predict output of <code>def f(a,b=2): print(a+b)</code> followed by <code>r=f(5); print(r)</code>. Explain call binding and return.</li>
+<li>Write <code>count_valid(rows)</code> for a list of two-string rows [country, response], returning a dict of counts by country, skipping empty responses and omitting countries with no valid responses. Test repeated countries, empty list and all missing. Write a docstring first.</li>
+<li>Write <code>mean_above(values, threshold)</code> returning mean of values strictly above threshold or None. Use one pass. Trace <code>[2,5,7,1]</code>, threshold 4.</li>
+<li>Write recursive <code>sum_to(n)</code> for nonnegative ints; trace n=3. Then implement iteratively. Explain base case and termination. Optional: trace up to three bisection guesses for x=16 starting [0,16], stopping if exact.</li>
+</ol>
+<h2>Closed-book test · 25 minutes · 25 marks</h2>
+<p><strong>1 (3)</strong> Output of <code>total=0;</code> then <code>for i in range(1,8,2):</code> add i only if i&gt;3; print total. Explain range endpoints.
+<strong>2 (4)</strong> For <code>x=4; def f(a,b=3): return a+b</code> (definition on separate lines), what are <code>f(x)</code>, <code>f(b=5,a=1)</code>? Explain parameters vs arguments and local scope.
+<strong>3 (4)</strong> Explain decomposition and abstraction using a survey script. Give two benefits.
+<strong>4 (5)</strong> Write recursive <code>sum_list(L)</code> for a list of numbers, including empty list; docstring, base, recursion and return. Note slicing cost will be revisited Day 5.
+<strong>5 (9)</strong> Write <code>mean_age(rows, city)</code> for rows [city, age] of strings; age is empty or a nonnegative integer string. Return mean for requested city ignoring missing, None if no valid records. Docstring, one pass, correct conversion, count/total, zero case and return. Trace <code>[['A','20'],['A',''],['B','60'],['A','30']]</code>, city A.</p>
+<p><strong>Course lab connection:</strong> Week 3 lab Exercises 1–7 (loops, comprehensions, dictionaries); Week 4 lab Exercises 1–5 (functions and specifications).</p>
+<p><strong>Exit gate:</strong> 20/25 and three working handwritten functions (practice 4,5 and test 5). Karst: one loop skeleton, one function specification, recursion stack and mean-with-filter pattern.</p>
+<h1 id="section-3">Day 3 · Wednesday 2 December — Object-oriented programming</h1>
+<p><strong>210 minutes · Weeks 5 &amp; 7 · Classes, Special Methods, Inheritance, Hierarchies, Encapsulation, Generators.</strong></p>
+<h2>Session plan</h2>
+<p>20 min retrieval (aliasing, return, recursion); 45 min class basics; 55 min inheritance/encapsulation/generators; 50 min handwritten classes; 25 min test; 15 min corrections.</p>
+<h2>Knowledge 1 — Classes and objects</h2>
+<p>A class defines a type, bundling data and behaviour; an object is an instance of that class. Attributes describe its state; methods implement operations on that state. <code>__init__</code> initialises new instances; <code>self</code> is the instance on which a method is called. <code>p.method(x)</code> binds <code>self=p</code> automatically, equivalent in simple cases to <code>Class.method(p,x)</code>. <code>self.name = name</code> creates an instance attribute; <code>name = name</code> does not store it. Methods should return values, not print, unless specified. Procedural programming organises operations around functions; OOP groups related data and methods in objects.</p>
+<pre><code class="language-python">class Station:
+    """Represent a station with a name and passenger count."""
+    def __init__(self, name, passengers):
+        """Assume name is str, passengers a nonnegative int."""
+        self.name = name
+        self.passengers = passengers
+    def add(self, n):
+        """Add nonnegative int n passengers; return None."""
+        self.passengers += n
+    def __str__(self):
+        """Return the station name as a str."""
+        return self.name
+    def __gt__(self, other):
+        """Return whether this Station exceeds other Station's count."""
+        return self.passengers &gt; other.passengers
+</code></pre>
+<p><code>a=Station('A',3); b=Station('B',7); a.add(5)</code> leaves a=8,b=7; <code>print(a)</code> calls <code>__str__</code>, prints A; <code>a&gt;b</code> calls <code>__gt__</code>, True. Special methods: <code>__lt__</code> <code>&lt;</code>, <code>__le__</code> <code>&lt;=</code>, <code>__eq__</code> <code>==</code>, <code>__ne__</code> <code>!=</code> (normally opposite equality), <code>__gt__</code> <code>&gt;</code>, <code>__ge__</code> <code>&gt;=</code>. Use the specified operator, return bool for comparisons and str for <code>__str__</code>. Avoid repeated computation by calling existing methods.</p>
+<h2>Knowledge 2 — Class vs instance variables</h2>
+<pre><code class="language-python">class Survey:
+    next_id = 1
+    def __init__(self):
+        self.id = Survey.next_id
+        Survey.next_id += 1
+        self.answers = []
+</code></pre>
+<p>Two instances have IDs 1,2; class next_id=3, each answers list independent. A mutable list defined in class body is shared unless shadowed with an instance attribute. Updating <code>self.next_id += 1</code> on an int normally creates an instance attribute, not the shared counter. This distinction matters in the mock.</p>
+<h2>Knowledge 3 — Inheritance and polymorphism</h2>
+<pre><code class="language-python">class RailStation(Station):
+    mode = 'rail'
+    def __init__(self, name, passengers, platforms):
+        super().__init__(name, passengers)
+        self.platforms = platforms
+    def __str__(self):
+        return super().__str__() + ' (rail)'
+</code></pre>
+<p>Subclass inherits superclass methods and can add, override or extend them. <code>super()</code> accesses next implementation in the hierarchy; no explicit self in <code>super().__init__(...)</code>. Python begins lookup at object's actual class and moves upwards until a match. <code>RailStation</code> inherits <code>add</code> and comparison. <code>r=RailStation('X',10,2)</code> then <code>r.add(3)</code> gives passengers=13. <code>str(r)</code> is X (rail). <code>isinstance(r,Station)</code> True, <code>type(r)==Station</code> False. <code>isinstance</code> includes descendants; <code>type</code> exact. A hierarchy can have intermediate classes; <code>pass</code> defines an otherwise empty subclass. Substitution principle: code designed for a superclass should work for subclass objects; preserve method contracts. Polymorphism: same expression/method call can behave differently depending on object type, reducing special-case code. PS4's mean_score selects via isinstance so future subclasses are included; PS3 marker expects first method parameter named self.</p>
+<h2>Knowledge 4 — Encapsulation and information hiding</h2>
+<p>Encapsulation bundles state and behaviour. Information hiding discourages direct access to implementation details and helps protect invariants. <code>self._moves</code> conventionally nonpublic; <code>self.__moves</code> triggers name mangling (not absolute privacy). If constructor stores an external list directly, caller can alter it. Copy on entry and when returning data if mutation should be prevented.</p>
+<pre><code class="language-python">class History:
+    def __init__(self, moves):
+        """Store a shallow copy of a list of immutable moves."""
+        self._moves = moves[:]
+    def get_moves(self):
+        """Return a shallow copy of the stored moves."""
+        return self._moves[:]
+    def replay(self):
+        """Yield stored moves one at a time in order."""
+        for move in self._moves:
+            yield move
+</code></pre>
+<p>For nested mutables a shallow copy does not fully protect inner objects. PS4 deduction: docstring must reflect changed behaviour (copy, not original). Copying n items costs O(n) time and extra space; a generator can avoid constructing another list.</p>
+<h2>Knowledge 5 — Generators</h2>
+<p>A function with <code>yield</code> returns a generator object; body runs as values are requested, pauses at yield and resumes later. Unlike return, yield does not end the generator immediately. Iterate <code>for x in obj.replay():</code>; <code>list(obj.replay())</code> materialises all yielded values. Generator is exhausted after consumption; call again for a new one. Lazy production saves memory and can avoid computing unused values, but repeated traversal requires another generator; not automatically faster, and state can change before/during consumption. <code>next(g)</code> retrieves next value, raises StopIteration when exhausted. Don't return internal mutable items if they require protection.</p>
+<h2>Independent practice (50 min)</h2>
+<ol>
+<li>Design a <code>Route</code> class: name str, distance positive number, duration positive number in minutes; <code>speed()</code> returns km/h, <code>__str__</code> returns name, <code>__gt__</code> compares speed. Docstrings for class and methods. Trace routes 10 km/30 min and 6 km/30 min.</li>
+<li>Define <code>BusRoute(Route)</code> with <code>stops</code> nonnegative int, initialise via super, override <code>__str__</code> to append <code> (bus)</code>. Explain why speed belongs only in parent. Check <code>isinstance</code> and <code>type</code> for the subclass.</li>
+<li>Predict outputs: <code>class Box: items=[]</code> with <code>def add(self,x): self.items.append(x)</code>; two instances a,b each add 1 and 2 respectively; print a.items,b.items. Fix and explain.</li>
+<li>Write class <code>Log</code> that stores copy of a list of strings, returns a copy in <code>get_entries</code>, yields items in <code>replay</code>. Trace changing original list and changing returned list; explain generator benefit.</li>
+<li>Write <code>mean_speed(routes, kind)</code> taking list of Route instances and a class, returns mean speed of those satisfying isinstance, None if no matches. Do not name subclasses in the function. One pass.</li>
+</ol>
+<h2>Closed-book test · 25 minutes · 25 marks</h2>
+<p><strong>1 (4)</strong> Explain OOP with a class School. Distinguish class, instance, attribute and method.
+<strong>2 (5)</strong> Given:</p>
+<pre><code class="language-python">class A:
+    group = 'a'
+    def __init__(self, name): self.name = name
+    def __str__(self): return self.name + self.group
+class B(A):
+    group = 'b'
+    def __str__(self): return '!' + super().__str__()
+x = B('X')
+print(x)
+print(isinstance(x,A), type(x)==A)
+</code></pre>
+<p>Write exact output (3); explain lookup and why constructor runs (2).
+<strong>3 (4)</strong> Explain shared mutable class attribute vs instance attribute. Give correction using <code>__init__</code>.
+<strong>4 (8)</strong> Write <code>District</code> storing name str, area positive number and residents nonnegative int, method <code>density()</code> and <code>__lt__</code> comparing densities. Include class and method docstrings. Reuse density method.
+<strong>5 (4)</strong> Why copy a list when returning from a getter (2)? Explain <code>yield</code> vs <code>return</code> and memory advantage (2).</p>
+<p><strong>Course lab connection:</strong> Week 7 lab Exercises 1–5 (Election and subclasses); PS3 and PS4 evaluation.</p>
+<p><strong>Exit gate:</strong> 20/25 and independently implement parent/subclass, trace state and explain type vs isinstance. Karst: class template, lookup arrow, copy vs alias, generator rule.</p>
+<h1 id="section-4">Day 4 · Thursday 3 December — Testing and debugging</h1>
+<p><strong>210 minutes · Week 8 · Testing; Debugging; Defensive Programming.</strong></p>
+<h2>Session plan</h2>
+<p>20 min retrieval (write a class, copy a list, predict a return); 45 min testing; 45 min debugging; 40 min exceptions; 45 min exam-style work; 15 min correction.</p>
+<h2>Knowledge 1 — Testing is not debugging</h2>
+<p>Testing compares actual behaviour to expected behaviour. Debugging locates and fixes causes of mismatches. Passing tests do not prove absence of bugs. Good specifications and modular code make both easier. Ad hoc testing selects arbitrary examples; black-box testing selects inputs from the specification without knowing implementation; glass-box testing selects inputs to exercise the code paths. Combine both: a path-complete test can miss a wrong boundary.</p>
+<h3>Black-box worked example</h3>
+<pre><code class="language-python">def fare(age):
+    """Assume age is int 5–100. Return 'child' if age &lt; 16,
+    'adult' if 16 &lt;= age &lt; 65, otherwise 'senior'."""
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural partitions</td>
+<td>10, 40, 75</td>
+<td>child, adult, senior</td>
+</tr>
+<tr>
+<td>Boundaries</td>
+<td>15, 16, 64, 65</td>
+<td>child, adult, adult, senior</td>
+</tr>
+<tr>
+<td>Extremes</td>
+<td>5, 100</td>
+<td>child, senior</td>
+</tr>
+</tbody>
+</table>
+<p>Every row has a valid distinct input; for integers test both adjacent sides of each transition. For floats choose nearby distinct values on either side and exact boundary. A string is not a valid black-box input for this specification unless behaviour for invalid input is defined; test it separately for defensive behaviour when specified. Natural partitions are meaningful groups, not random values. Extreme cases stress the allowed domain; here lower/upper endpoints are useful. Empty, singleton, large and aliasing cases can be relevant when inputs are lists.</p>
+<h3>Glass-box worked example</h3>
+<pre><code class="language-python">def count_above(values, limit):
+    """Return number of numeric values strictly above numeric limit."""
+    count = 0
+    for v in values:
+        if v &gt; limit:
+            count += 1
+    return count
+</code></pre>
+<p>Use <code>([],3) → 0</code> (zero iterations), <code>([4],3) → 1</code> (one/true), <code>([3],3) → 0</code> (one/false), <code>([2,4,5],3) → 2</code> (multiple and both branches). For while loops test all feasible exits; recursion zero, one and multiple recursive calls; exception handling each except clause and success path. Path coverage is a goal, not a promise of testing infinitely many loop paths.</p>
+<p>Unit testing checks individual functions/classes, integration testing checks their interactions, regression testing repeats tests after changes to catch reintroduced defects. <code>unittest</code> is standard library; test class subclasses <code>unittest.TestCase</code>, names start with <code>test</code>. Run <code>python -m unittest</code> in terminal (discovers test files). Example:</p>
+<pre><code class="language-python">import unittest
+class TestCount(unittest.TestCase):
+    def test_empty(self):
+        self.assertEqual(count_above([],3), 0)
+    def test_boundary(self):
+        self.assertEqual(count_above([3,4],3), 1)
+</code></pre>
+<p>The Week 8 lab distinguishes a script (.py) from a notebook: a script defines functions/classes and can have <code>if __name__ == "__main__": main()</code> so main runs when the file is executed directly, not when it is imported for unit tests. This is lower priority than test reasoning. For mutations check the changed list as well as any returned value. Use <code>assertRaises</code> for specified exceptions. Retest old cases after fixes.</p>
+<h2>Knowledge 2 — Types of bugs and systematic debugging</h2>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Categories</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visibility</td>
+<td>overt / covert</td>
+<td>obvious failure vs plausible but incorrect output</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>persistent / intermittent</td>
+<td>repeats with same input vs occurs only sometimes with same input</td>
+</tr>
+</tbody>
+</table>
+<p>An incorrectly indented return can be covert and persistent even if some inputs happen to produce correct results. A repeatable division by zero is overt and persistent. Intermittent does not mean simply “some inputs fail”; it refers to variation across runs with the same input. The lecture distinguishes testing and debugging and recommends reading tracebacks bottom-up: exception type/message, failing line, then caller chain. Compare success/failure inputs, hypothesise, test using print or midpoint checks, log, repeat. Check reinitialisation, aliasing, indentation, names and float equality.</p>
+<pre><code class="language-python">def total_positive(L):
+    total = 0
+    for x in L:
+        if x &gt; 0:
+            total += x
+        return total  # incorrect indentation
+</code></pre>
+<p>For <code>[1,4,-2]</code>, returns 1, expected 5; it exits after first iteration. Move return outside for. For empty list currently returns None. Answer format: location → cause → consequence → correction; include actual and expected outputs. Do not simply say “indentation error” (the code is syntactically valid).</p>
+<h2>Knowledge 3 — Exceptions and defensive programming</h2>
+<p>An unhandled exception stops normal execution. Specific handlers keep expected failures separate from your own bugs. Exception classes have inheritance: LookupError catches KeyError and IndexError; Exception catches most ordinary exceptions. Put more specific handlers first. Common types:</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SyntaxError</td>
+<td>incomplete <code>if</code></td>
+</tr>
+<tr>
+<td>IndexError</td>
+<td><code>[1][2]</code></td>
+</tr>
+<tr>
+<td>KeyError</td>
+<td><code>{'a':1}['b']</code></td>
+</tr>
+<tr>
+<td>TypeError</td>
+<td><code>3 + '4'</code></td>
+</tr>
+<tr>
+<td>ValueError</td>
+<td><code>int('abc')</code></td>
+</tr>
+<tr>
+<td>NameError</td>
+<td>unbound variable name</td>
+</tr>
+<tr>
+<td>AttributeError</td>
+<td><code>'abc'.append('d')</code></td>
+</tr>
+<tr>
+<td>ZeroDivisionError</td>
+<td><code>2/0</code></td>
+</tr>
+<tr>
+<td>FileNotFoundError</td>
+<td>opening missing file</td>
+</tr>
+<tr>
+<td>AssertionError</td>
+<td>false assertion</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">def read_int(s):
+    """Return integer conversion of str s, or None if invalid."""
+    try:
+        n = int(s)
+    except ValueError:
+        return None
+    else:
+        return n
+    finally:
+        print('finished')
+</code></pre>
+<p><code>print(read_int('8'))</code>: finished then 8. <code>print(read_int('x'))</code>: finished then None. <code>else</code> runs only if try completes normally (no exception/early return); exceptions in else are not caught by the preceding except. <code>finally</code> runs before returning or propagating errors, useful for cleanup. Avoid return inside finally: it overrides pending returns and can suppress errors. Bare except catches unexpected problems too; prefer specific exception types.</p>
+<p><code>raise ValueError('age must be nonnegative')</code> explicitly signals invalid input. <code>assert n &gt;= 0, 'negative'</code> checks a programmer assumption; if false raises AssertionError. Assertions may be disabled (extra practical caution), so use explicit raise for required input validation. Define custom exception with <code>class InvalidAge(Exception): pass</code>. <code>while True</code> with <code>try</code> and <code>break</code> is useful for repeat-until-valid input:</p>
+<pre><code class="language-python">while True:
+    try:
+        age = int(input('Age: '))
+        if age &lt; 0:
+            raise ValueError('negative age')
+        break
+    except ValueError:
+        print('Try again')
+</code></pre>
+<h2>Independent practice (45 min)</h2>
+<ol>
+<li><code>risk(n)</code> accepts int 0–100, returns 'low' for n&lt;20, 'medium' for 20–59, 'high' otherwise. Design three natural partitions, four boundaries and two extremes; expected outputs. Can you test <code>None</code> as a valid input? Why?</li>
+<li>Glass-box: design tests for <code>def first_positive(L):</code> iterates L, returns first x&gt;0 or None after loop. Include empty, one iteration, several, success and failure.</li>
+<li><code>def mean(L):</code> sets total=0 then in loop sets <code>total=x</code> and finally returns <code>total/len(L)</code>; trace <code>[2,4,6]</code>, classify bug, fix. Assume nonempty numeric list.</li>
+<li>Predict outputs of <code>read_int('2')</code> and <code>read_int('no')</code> above, including print order. Modify to raise ValueError on negative integer. Explain what happens if given None outside contract.</li>
+<li>Write two <code>unittest</code> methods for first_positive, one testing empty input and one testing a mixed list. Explain integration and regression testing.</li>
+</ol>
+<h2>Closed-book test · within the 45-min practical block, reserve final 25 min · 25 marks</h2>
+<p><strong>1 (6)</strong> <code>band(n)</code> accepts int 1–50; 'A' if n&lt;=10, 'B' if 11–30, 'C' otherwise. Give distinct natural partitions (3), boundaries (4), extremes (2) with outputs (5); explain glass-box selection (1).
+<strong>2 (6)</strong> Code below intends count of zeros. For <code>[2,0,0]</code>, give actual and expected (2); location/cause/fix (2); overt/covert and persistent/intermittent with reasons (2).</p>
+<pre><code class="language-python">def zeros(L):
+    count = 0
+    for v in L:
+        if v == 0:
+            count = 1
+    return count
+</code></pre>
+<p><strong>3 (5)</strong> Trace <code>print(parse('x'))</code> and <code>print(parse('7'))</code> below (4); why specific except (1)?</p>
+<pre><code class="language-python">def parse(s):
+    try:
+        n = int(s)
+    except ValueError:
+        print('bad')
+        return -1
+    else:
+        print('ok')
+        return n
+    finally:
+        print('end')
+</code></pre>
+<p><strong>4 (4)</strong> Identify exception for <code>int('2.5')</code>, <code>{'UK':4}['FR']</code>, <code>[1][1]</code>, and <code>1 + '1'</code> (1 each).
+<strong>5 (4)</strong> Write <code>positive_int(n)</code> returning n if int &gt;0, raising TypeError for non-int and ValueError if &lt;=0. State contract; explicitly decide how to treat bool.</p>
+<p><strong>Course lab connection:</strong> Week 8 lab Exercises 1–4 (unit testing and exceptions).</p>
+<p><strong>Exit gate:</strong> 20/25; test case rows must be distinct and correct, classify bug with both dimensions. Karst: black vs glass, bug matrix, try/except/else/finally decision flow.</p>
+<h1 id="section-5">Day 5 · Friday 4 December — Algorithms and order of growth</h1>
+<p><strong>210 minutes · Week 9 · Benchmarking; Counting Steps; Big-O; Hidden Loops; Space Complexity.</strong></p>
+<h2>Session plan</h2>
+<p>20 min cumulative recall; 40 min count steps; 45 min Big-O; 40 min hidden operations; 45 min analysis/optimisation including 20-min test; 20 min corrections. Use n consistently: explicitly name what grows.</p>
+<h2>Knowledge 1 — Why measure growth rather than seconds?</h2>
+<p>Benchmarking measures elapsed running time, which depends on hardware, language, implementation and inputs. Time complexity abstracts to the number of operations as a function of input size, usually worst case in MY470. Best case may be misleading: searching a list for the first item takes one comparison, worst case n (last or absent). A simplified cost model treats small numeric operations and comparisons as constant. For exact step counts state which operations count; different conventions give different constants but usually same Big-O. Conceptual complexity is difficulty of understanding/designing code, distinct from computational cost.</p>
+<p>If T(n)=3n²+7n+20, the dominant term is n², so O(n²). Ignore constants and lower-order terms. Big-O is formally an upper bound; course convention “is O(n)” uses the tightest expected upper bound (formally Theta for tight bound). Do not write O(3n+1) when O(n) is the simplest useful answer. Worst case = most work among inputs of given size; not necessarily the average. Big-O does not tell exact runtime. The Week 9 lab uses the doubling test: measure comparable runs for n and 2n using e.g. <code>time.perf_counter()</code> before/after, compare ratios; approximately 2 for linear, 4 for quadratic. Noise and fixed overhead mean timing suggests rather than proves complexity.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Recognition</th>
+<th>Doubling n roughly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(1)</td>
+<td>fixed work</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>halve repeatedly</td>
+<td>adds a constant number of iterations</td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>one pass</td>
+<td>doubles</td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td>sort or n logarithmic steps</td>
+<td>slightly more than doubles</td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>n by n loops, repeated copying</td>
+<td>quadruples</td>
+</tr>
+<tr>
+<td>O(n³)</td>
+<td>three full nested loops</td>
+<td>eightfold</td>
+</tr>
+<tr>
+<td>O(2^n)</td>
+<td>binary branching upper bound</td>
+<td>grows by factor 2^n</td>
+</tr>
+</tbody>
+</table>
+<p>A formula for sum 1..n uses constant operations (<code>n*(n+1)//2</code>), vs n loop additions. Logarithm base is irrelevant to Big-O. Naive Fibonacci O(2^n) is the course's exponential upper bound, not its mathematically tight base; the point is branching/repeated work. Iterative Fibonacci O(n) under the course's small-operation cost model.</p>
+<h2>Knowledge 2 — Mechanical analysis</h2>
+<ol>
+<li>Identify input size n (or n,m independently).</li>
+<li>Count executions of each statement in worst case, including recursive calls.</li>
+<li>Multiply repetitions by cost of operation; look for hidden loops.</li>
+<li>Sum sequential sections, multiply nested independent repetitions, simplify dominant growth.</li>
+</ol>
+<pre><code class="language-python">for x in L:
+    for i in range(5):
+        print(x,i)
+</code></pre>
+<p>5n constant operations under simplified model: O(n). If range(len(L)) instead, n². If a loop over L then another over L, 2n -&gt; O(n). If inner range(i) for i=0..n-1, n(n-1)/2 -&gt; O(n²). Independent lists sizes n,m: nested O(nm), sequential O(n+m). A loop repeatedly halving a positive integer until 1 is O(log n). Recursive factorial has n+1 calls, constant work per call under course model: O(n) time, O(n) call stack. A recursive sum using <code>L[1:]</code> creates smaller lists, so time O(n²) due to copying, not O(n).</p>
+<h2>Knowledge 3 — Hidden operation costs</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Course cost (n = collection length)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>list index, len, append, pop() at end</td>
+<td>O(1) (append amortised)</td>
+</tr>
+<tr>
+<td>list membership, count, min, max, reverse</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>list insert/remove, pop(i), del at arbitrary position</td>
+<td>O(n) worst case</td>
+</tr>
+<tr>
+<td>slice/copy k items</td>
+<td>O(k)</td>
+</tr>
+<tr>
+<td>list concatenation of lengths n,m</td>
+<td>O(n+m)</td>
+</tr>
+<tr>
+<td>sorted(L), L.sort()</td>
+<td>O(n log n) worst case</td>
+</tr>
+<tr>
+<td>dictionary lookup/assignment/membership/delete/len</td>
+<td>O(1) average</td>
+</tr>
+<tr>
+<td>dictionary traversal (keys, values, items)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>set membership/add</td>
+<td>O(1) average</td>
+</tr>
+</tbody>
+</table>
+<p>Assume hashing/equality of simple keys constant, and normal average hash performance. <code>in</code> inside a list loop can be quadratic even without nested visible loops. Dictionary membership tests keys. A dictionary view itself is not a traversal; iterating it is linear. Do not confuse assignment <code>b=a</code> (no copy) with <code>b=a[:]</code> (copy).</p>
+<h3>Worked example: growing a list</h3>
+<pre><code class="language-python">def select(L):
+    result = []
+    for x in L:
+        if x &gt; 0:
+            result = result + [x]
+    return result
+</code></pre>
+<p>Worst case all values positive: copies 0+1+...+(n-1) existing entries and n new ones; O(n²). Use <code>result.append(x)</code> instead; amortised constant cost per iteration, O(n). Both preserve order. Do not assign the result of append. Extra output memory O(n) for either; peak memory linear even though total copying quadratic.</p>
+<h3>Worked example: repeated counts</h3>
+<pre><code class="language-python">def frequencies(L):
+    counts = {}
+    for x in L:
+        counts[x] = L.count(x)
+    return counts
+</code></pre>
+<p>Each count scans n items, repeated n times -&gt; O(n²). Rewrite:</p>
+<pre><code class="language-python">def frequencies(L):
+    """Return counts of hashable items in list L."""
+    counts = {}
+    for x in L:
+        if x not in counts:
+            counts[x] = 0
+        counts[x] += 1
+    return counts
+</code></pre>
+<p>One pass and average O(1) dictionary operations -&gt; O(n) under course assumptions; O(n) worst-case extra space if all distinct. The trade-off often uses a set/dictionary to avoid repeated scans. If output requires first occurrence order, maintain a list plus a set.</p>
+<h2>Knowledge 4 — Space and precision</h2>
+<p>Space complexity tracks extra memory created relative to input size. Constant counters O(1), result of n elements O(n), recursive stack O(n) for factorial; a generator can yield n values without storing them all, typically O(1) auxiliary space for a simple traversal. Sorting creates additional memory when using sorted; no need to memorise sorting implementation details (Week 10 outside stated scope). Time-space tradeoffs matter; choose readable, correct and efficient code. In exam answers give tight order and one/two sentences explaining input, repetitions, operation cost and simplification.</p>
+<h2>Independent practice (25 min)</h2>
+<ol>
+<li>For n=len(L), analyse each: <code>return L[-1]</code>; <code>return sum(L)</code>; <code>for x in L: for j in range(100): ...</code>; two consecutive passes; <code>for x in L: if x in L: ...</code> (worst case distinct); <code>sorted(L)[:5]</code>; <code>for i in range(n): for j in range(i): ...</code>. State assumptions.</li>
+<li>Compare <code>while n&gt;1: n//=2</code> and <code>while n&gt;1: n-=1</code>. Show iterations for 16.</li>
+<li>Rewrite <code>def unique(L): result=[]; for x in L: if x not in result: result.append(x); return result</code> (restore indentation) to average O(n) retaining order, assume hashable. Explain time and space.</li>
+<li>For two lists length n and m, compare nested intersection test vs building a set of second list then checking each of first; mention expected cost, duplicate semantics.</li>
+</ol>
+<h2>Closed-book test · 20 minutes · 20 marks</h2>
+<p><strong>1 (5)</strong> <code>def f(L): result=0; for x in L: result+=x; return result</code> with proper indentation. Worst-case time and justify (3); if body additionally calls <code>L.count(x)</code> each iteration, new complexity and why (2).
+<strong>2 (5)</strong> Code sorts <code>scores</code> once via <code>sorted(scores)</code>, then appends five smallest by index. n&gt;=5. Give time (2), explain why fixed five iterations do not dominate (2), additional result space for sorted copy and five items (1).
+<strong>3 (10)</strong> Given below, determine worst-case time and why (4), rewrite using one pass and no unnecessary copying (4), explain new complexity (2).</p>
+<pre><code class="language-python">def clean(L):
+    """Return nonempty strings from list of strings L, in order."""
+    out = []
+    for s in L:
+        if s != '':
+            out = out + [s]
+    return out
+</code></pre>
+<p><strong>Course lab connection:</strong> Week 9 lab Exercises 1–5 (doubling test, order of growth, data structures).</p>
+<p><strong>Exit gate:</strong> aim 18/20; if below, classify missed cost as visible loop, hidden loop, wrong n, simplification or optimisation. Karst: complexity table + sum of copies + four-step method.</p>
+<h1 id="section-6">Day 6 · Saturday 5 December — Integrated examination practice</h1>
+<p><strong>180 minutes · All examinable content · Unseen mock A (separate file).</strong></p>
+<h2>Session plan</h2>
+<p>20 min rapid retrieval (below); 70 min closed-book Mock A; 50 min marking and error classification; 40 min targeted repair. No notes, calculator, interpreter or AI during mock. Write on loose paper, use question IDs, move on if stuck. Aim 13/18/14/20 min for A/B/C/D, reserve 5 min review. No negative marking; answer every MCQ. This replicates the official mock distribution, not a prediction of the actual questions.</p>
+<h2>Integrated retrieval (20 min)</h2>
+<p>Without looking back, write a five-line function template with docstring and zero case; list vs dict costs; class constructor and comparison skeleton; inheritance lookup; four test categories (partitions, boundaries, extremes, code paths); bug visibility/reproducibility; exception execution order. Explain why a copied list can still share nested items. Write a small trace table for a loop with an accumulator. Verify against earlier packs only after completing.</p>
+<h2>Full mock and marking</h2>
+<p>Open Mock A only when ready. Record score by section (24/28/20/28) and time used. Mark with the separate answer guide after completing. Aim 85/100, with no section ignored. For each error record exact wrong answer, why, rule and a new question. Do not give full credit for a correct conclusion with wrong reasoning where the prompt requires explanation. Partial credit for independent correct components of code.</p>
+<h2>Targeted repair (40 min)</h2>
+<ul>
+<li>A weakest: redo Day 1 trace T3–T8 with new values; trace Day 2 scope and Day 3 class variables; explain each output before checking.</li>
+<li>B weakest: reconstruct definitions of decomposition, abstraction, OOP, test selection, bug categories. Write one new test table for risk threshold 25 and 60, one debug explanation and one inheritance trace.</li>
+<li>C weakest: derive O(n²) from repeated concatenation, analyse nested vs sequential n,m, rewrite repeated membership using set; repeat Day 5 test with different names/data.</li>
+<li>D weakest: solve a fresh function: <code>total_by_city(rows)</code> takes [city, amount] string rows, nonempty amounts integer strings, skips missing, returns totals per city. Add a class <code>Journey</code> with distance/time and comparison. Write by hand, then verify. If all sections similar, spend 10 minutes each.</li>
+</ul>
+<p><strong>Exit gate:</strong> 85+ is a target, not a prerequisite to progressing. If below 75, prioritise missing foundations and consider breaking Sunday's mock into targeted sections before sitting it under timed conditions. If 75–84, choose two weaknesses; if 85+, target the largest avoidable deductions. Keep an error log rather than re-reading all notebooks.</p>
+<h1 id="section-7">Day 7 · Sunday 6 December — Remediation and second mock</h1>
+<p><strong>180 minutes · All content · Unseen mock B (separate file).</strong></p>
+<h2>Session plan</h2>
+<p>40 min targeted repair; 70 min closed-book Mock B; 40 min marking and comparing A/B; 30 min final correction. Assuming no particular weakness has emerged, allocate the 40 min equally to four drills below. Otherwise direct 20 min to weakest and split remaining 20 across the others.</p>
+<h2>Four pre-mock drills (10 min each)</h2>
+<ol>
+<li><strong>A:</strong> predict outputs of <code>a=[[2]]; b=a[:]; b[0].append(3); print(a,b)</code>; <code>def p(x=4): print(x+1)</code> then <code>print(p())</code>; <code>d={'x':1}; print('x' in d, 1 in d)</code>; explain each.</li>
+<li><strong>B:</strong> design valid partitions, boundaries and extremes for <code>fare(n)</code> with integer ages 0–90 and bands 0–11,12–64,65–90. Write glass-box approach. Explain why a bug can fail only some inputs and still be persistent.</li>
+<li><strong>C:</strong> analyse <code>for i in range(n): for j in range(3): ...</code>; <code>for x in L: if x in seen_list: ...</code> where both lengths n; rewrite using a set, including build cost. Derive time for <code>L[1:]</code> recursion.</li>
+<li><strong>D:</strong> write <code>mean_valid(rows, label)</code> for rows [label,value], value is empty or numeric string; None if no valid selected rows. Then design <code>Reading</code> with value and comparison; state docs and edge cases. Verify with answer guide.</li>
+</ol>
+<h2>Mock B and final review</h2>
+<p>Complete separate Mock B in 70 minutes under same conditions. Aim 90+ and each section at least 80%. Compare percentages rather than raw lost marks alone. Is the same error appearing twice? If yes, use last 30 minutes to reconstruct the concept from memory and solve a changed problem, not merely copy the solution.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Mock A / max</th>
+<th>Mock B / max</th>
+<th>Change</th>
+<th>Remaining error pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>/24</td>
+<td>/24</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td>/28</td>
+<td>/28</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td>/20</td>
+<td>/20</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D</td>
+<td>/28</td>
+<td>/28</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>/100</td>
+<td>/100</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h1 id="section-8">Day 8 · Monday 7 December — Final consolidation</h1>
+<p><strong>90 minutes · No new topics or full mock.</strong></p>
+<h2>Session plan</h2>
+<p>20 min reconstruct syntax; 20 min error log; 20 min oral/written concept recall; 20 min final mixed test; 10 min exam technique. Prioritise rest afterwards.</p>
+<h2>Recall sheet — cover the right column and reconstruct it</h2>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Target recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slice</td>
+<td><code>L[start:stop:step]</code> excludes stop</td>
+</tr>
+<tr>
+<td>Aliasing/copy</td>
+<td><code>a=L</code>; <code>b=L[:]</code> shallow copy</td>
+</tr>
+<tr>
+<td>Dictionary</td>
+<td><code>d[k]</code>, <code>k in d</code>, <code>d.items()</code></td>
+</tr>
+<tr>
+<td>Loop</td>
+<td>initialise before; update inside; return after</td>
+</tr>
+<tr>
+<td>Function</td>
+<td><code>def f(a,b=1):</code> contract, return value; local parameters</td>
+</tr>
+<tr>
+<td>Recursion</td>
+<td>base case + smaller problem + return</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>class X:</code> <code>def __init__(self,x): self.x=x</code></td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><code>def __lt__(self,other): return self.x&lt;other.x</code></td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td><code>class Y(X):</code> <code>super().__init__(x)</code></td>
+</tr>
+<tr>
+<td>Type checks</td>
+<td>exact <code>type</code>; subclass-inclusive <code>isinstance</code></td>
+</tr>
+<tr>
+<td>Encapsulation</td>
+<td>protect state with copy; docstrings reflect behaviour</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td><code>yield</code> one at a time; resume; avoid materialising</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>partitions, boundaries, extremes from specification; paths from code</td>
+</tr>
+<tr>
+<td>Bugs</td>
+<td>overt/covert; persistent/intermittent</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>try; specific except; else success; finally cleanup</td>
+</tr>
+<tr>
+<td>Big-O</td>
+<td>n → repetitions → per-operation cost → dominant term</td>
+</tr>
+</tbody>
+</table>
+<h2>Final mixed test · 20 minutes · 20 marks</h2>
+<p><strong>1 (4)</strong> <code>a=[4,1]; b=a; c=sorted(a); b.append(9); print(a,c)</code> output (2); explain (2).
+<strong>2 (4)</strong> Explain why <code>isinstance</code> helps substitution (2); why a generator may be preferable to returning a list (2).
+<strong>3 (4)</strong> Give four boundary test inputs and outputs for <code>category(n)</code> valid int 0–100, 'L' if n&lt;20, 'M' if n&lt;70, otherwise 'H'.
+<strong>4 (4)</strong> Explain worst-case cost of <code>for x in L: result = result + [x]</code> initially empty; rewrite and give new cost.
+<strong>5 (4)</strong> Write a function <code>count_city(rows,city)</code> for rows [city,response] strings, counts only matching nonempty responses. Include docstring and return after loop.</p>
+<h2>Exam-day strategy</h2>
+<p>Tuesday 8 December, slot 10:00–11:30; course documents say 70 minutes writing, no tools or notes. Confirm any final instructions from the convenor. Allow 5 min final review, use marks as time budget rather than question length. If stuck, write valid partial logic and docstring, move on. Do not leave an MCQ unanswered. Check types, indices, indentation, return, boundary conditions, unnecessary nested work, and exact question specification. Avoid writing a long essay for a one-sentence prompt. Your overall mark is 54+0.4 × exam percentage; 90% exam means 90% overall. Focus on the next question, not the final grade.</p>
+<h2>Source map and limitations</h2>
+<p>Course materials used: <code>MY470_wk1_lecture.ipynb</code> through <code>MY470_wk5_lecture.ipynb</code>, <code>MY470_wk7_lecture.ipynb</code> through <code>MY470_wk9_lecture.ipynb</code> (Week 6 reading week); matching class notebooks where supplied; <code>MY470_ps_1_marked.ipynb</code> through <code>MY470_ps_4_marked.ipynb</code> evaluation tables; <code>MY470_QUIZ_AT2026_mock.pdf</code>, pages 1–15, and companion example answers. The Week 7 lecture defines scope; Week 9 includes <code>sorted()</code> cost, but Week 10 sorting implementations and Week 11 graphs are excluded from this pack. Examples, exercises, marks, mock papers and time allocation are tutor-authored, not official LSE assessment materials. Course material includes numerical methods, Git, modules and space complexity; these are included but weighted below the mock's dominant tested skills. No real exam paper has been used. The schedule assumes stable performance and 24 hours; adapt from actual results.</p>
+</main><footer>MY470 · independent revision resource · tutor-authored practice, not an official LSE exam paper.</footer></body></html>
